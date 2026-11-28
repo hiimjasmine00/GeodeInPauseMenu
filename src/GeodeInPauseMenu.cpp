@@ -1,5 +1,6 @@
 #include "GeodeInPauseMenu.hpp"
 #include "classes/ModsLayerWrapper.hpp"
+#include <Geode/cocos/layers_scenes_transitions_nodes/CCTransition.h>
 #include <Geode/ui/GeodeUI.hpp>
 
 using namespace geode::prelude;
@@ -36,15 +37,14 @@ void GIPMHandler::openGeodeMenu(CCObject* sender) {
     });
 }
 
-void GeodeInPauseMenu::addGeodeButton(CCNode* parent, std::string_view id, float scale, float sprScale, CircleBaseSize size) {
-    auto menu = parent->getChildByID(id);
-    if (!menu) return;
+void GeodeInPauseMenu::addGeodeButton(CCNode* parent, CCNode* menu, float scale, float sprScale, CircleBaseSize size) {
+    if (!parent || !menu) return;
 
     auto geodeButtonSprite = CircleButtonSprite::createWithSpriteFrameName(
         "geode.loader/geode-logo-outline-gold.png", sprScale, CircleBaseColor::Green, size
     );
     geodeButtonSprite->setScale(scale);
-    auto geodeButton = CCMenuItemSpriteExtra::create(geodeButtonSprite, parent, menu_selector(GIPMHandler::openGeodeMenu));
+    auto geodeButton = CCMenuItemSpriteExtra::create(geodeButtonSprite, menu->getParent(), menu_selector(GIPMHandler::openGeodeMenu));
     geodeButton->setID("geode-button"_spr);
     menu->addChild(geodeButton);
     menu->updateLayout();

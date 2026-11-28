@@ -12,7 +12,12 @@ class $modify(GIPMEditorPauseLayer, EditorPauseLayer) {
     bool init(LevelEditorLayer* lel) {
         if (!EditorPauseLayer::init(lel)) return false;
 
-        GeodeInPauseMenu::addGeodeButton(this, "guidelines-menu", 1.0f, 1.0f, CircleBaseSize::Small);
+        auto geodeButtonMenu = CCMenu::create();
+        geodeButtonMenu->setPosition({ 40.0f, 40.0f });
+        geodeButtonMenu->setID("geode-button-menu"_spr);
+        addChild(geodeButtonMenu);
+
+        GeodeInPauseMenu::addGeodeButton(this, geodeButtonMenu, 1.0f, 1.0f, CircleBaseSize::Small);
 
         return true;
     }

@@ -12,6 +12,6 @@ class $modify(GIPMPauseLayer, PauseLayer) {
     void customSetup() override {
         PauseLayer::customSetup();
 
-        GeodeInPauseMenu::addGeodeButton(this, "right-button-menu", 0.6f, 0.95f, CircleBaseSize::MediumAlt);
+        GeodeInPauseMenu::addGeodeButton(this, m_mainLayer->getChildByID("right-button-menu"), 0.51f, 0.95f, CircleBaseSize::MediumAlt);
     }
 };

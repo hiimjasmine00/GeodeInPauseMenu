@@ -12,7 +12,7 @@ class $modify(GIPMEditLevelLayer, EditLevelLayer) {
     bool init(GJGameLevel* level) {
         if (!EditLevelLayer::init(level)) return false;
 
-        GeodeInPauseMenu::addGeodeButton(this, "level-actions-menu", 1.0f, 0.95f, CircleBaseSize::MediumAlt);
+        GeodeInPauseMenu::addGeodeButton(this, getChildByID("level-actions-menu"), 0.7f, 0.95f, CircleBaseSize::Small);
 
         return true;
     }

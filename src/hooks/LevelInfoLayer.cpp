@@ -12,7 +12,7 @@ class $modify(GIPMLevelInfoLayer, LevelInfoLayer) {
     bool init(GJGameLevel* level, bool challenge) {
         if (!LevelInfoLayer::init(level, challenge)) return false;
 
-        GeodeInPauseMenu::addGeodeButton(this, "left-side-menu", 1.0f, 1.0f, CircleBaseSize::Medium);
+        GeodeInPauseMenu::addGeodeButton(this, getChildByID("left-side-menu"), 1.0f, 1.0f, CircleBaseSize::Medium);
 
         return true;
     }
